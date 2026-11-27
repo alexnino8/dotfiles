@@ -21,3 +21,10 @@ symbol = '🌱 '
 #truncation_symbol = ''
 #ignore_branches = ['master', 'main']
 #ignore_remotes = ['origin', 'upstream']
+
+
+[username]
+show_always = true
+
+[hostname]
+ssh_only = false
