@@ -2,11 +2,27 @@
 
 # Description: Link dotfiles to home directory
 
-mkdir -p ~/.config
 
-ln -sf ~/dotfiles/bashrc ~/.bashrc
-ln -sf ~/dotfiles/vimrc ~/.vimrc
+# ln -sf ~/dotfiles/bashrc ~/.bashrc
+# ln -sf ~/dotfiles/vimrc ~/.vimrc
+# ln -sf ~/dotfiles/tmux.conf ~/.tmux.conf
+
+
+link_dot_file() {
+	local src="$1"
+	local dst="$2"
+	ln -sf "$src" "$dst"
+	echo "Linked: $dst"
+}
+
+dotfiles=("bashrc" "vimrc" "tmux.conf")
+
+for file in "${dotfiles[@]}"; do
+	link_dot_file "$HOME/dotfiles/$file" "$HOME/.$file"
+done
+
+
+mkdir -p ~/.config
 ln -sf ~/dotfiles/starship.toml ~/.config/starship.toml
-ln -sf ~/dotfiles/tmux.conf ~/.tmux.conf
 
 echo "Dotfiles linked!"
